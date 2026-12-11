@@ -1,0 +1,24 @@
+package com.rythumitra.repository;
+
+import com.rythumitra.model.Message;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+
+public interface MessageRepository extends JpaRepository<Message, Long> {
+
+    @Query("SELECT m FROM Message m WHERE " +
+           "(m.sender.id = :userA AND m.receiver.id = :userB) OR " +
+           "(m.sender.id = :userB AND m.receiver.id = :userA) " +
+           "ORDER BY m.createdAt ASC")
+    List<Message> findConversation(@Param("userA") Long userA, @Param("userB") Long userB);
+
+    @Query("SELECT m FROM Message m WHERE m.sender.id = :userId OR m.receiver.id = :userId ORDER BY m.createdAt DESC")
+    List<Message> findAllForUser(@Param("userId") Long userId);
+
+    long countByReceiverIdAndIsReadFalse(Long receiverId);
+
+    List<Message> findBySenderIdAndReceiverIdAndIsReadFalse(Long senderId, Long receiverId);
+}

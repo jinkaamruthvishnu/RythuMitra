@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f5e9"/>
+      <stop offset="100%" stop-color="#dcedc8"/>
+    </linearGradient>
+    <linearGradient id="cob" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fdd835"/>
+      <stop offset="50%" stop-color="#ffeb3b"/>
+      <stop offset="100%" stop-color="#f9a825"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <ellipse cx="300" cy="330" rx="200" ry="30" fill="#558b2f" opacity="0.25"/>
+  <!-- Sweet Corn Cobs -->
+  <g transform="rotate(-18 230 220)">
+    <rect x="180" y="95" width="90" height="210" rx="45" fill="url(#cob)"/>
+    <path d="M165 190 Q190 310 225 325 Q215 240 165 190Z" fill="#2e7d32"/>
+    <path d="M285 185 Q260 310 225 325 Q235 240 285 185Z" fill="#43a047"/>
+  </g>
+  <g transform="rotate(14 370 220)">
+    <rect x="325" y="100" width="90" height="210" rx="45" fill="url(#cob)"/>
+    <path d="M310 195 Q335 315 370 330 Q360 245 310 195Z" fill="#388e3c"/>
+    <path d="M430 190 Q405 315 370 330 Q380 245 430 190Z" fill="#2e7d32"/>
+  </g>
+</svg>

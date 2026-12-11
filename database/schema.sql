@@ -1,0 +1,84 @@
+-- RythuMitra Agricultural Marketplace MySQL Schema
+CREATE DATABASE IF NOT EXISTS rythumitra
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE rythumitra;
+
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(120) NOT NULL,
+    email VARCHAR(160) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    role ENUM('FARMER', 'OWNER') NOT NULL,
+    location VARCHAR(150) NOT NULL,
+    business_name VARCHAR(160),
+    business_type VARCHAR(80),
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS crops (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(140) NOT NULL,
+    category VARCHAR(80) NOT NULL,
+    quantity DOUBLE NOT NULL,
+    unit VARCHAR(20) NOT NULL DEFAULT 'kg',
+    price_per_unit DOUBLE NOT NULL,
+    location VARCHAR(150) NOT NULL,
+    harvest_date DATE NOT NULL,
+    description VARCHAR(1000),
+    image_url VARCHAR(500),
+    status ENUM('AVAILABLE', 'LOW_STOCK', 'SOLD_OUT') NOT NULL DEFAULT 'AVAILABLE',
+    farmer_id BIGINT NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_crops_farmer FOREIGN KEY (farmer_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS purchase_requests (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    crop_id BIGINT NOT NULL,
+    owner_id BIGINT NOT NULL,
+    farmer_id BIGINT NOT NULL,
+    requested_quantity DOUBLE NOT NULL,
+    unit VARCHAR(20) NOT NULL,
+    offered_price_per_unit DOUBLE NOT NULL,
+    total_amount DOUBLE NOT NULL,
+    delivery_location VARCHAR(200),
+    message VARCHAR(500),
+    status ENUM('PENDING', 'ACCEPTED', 'REJECTED', 'COMPLETED', 'CANCELLED') NOT NULL DEFAULT 'PENDING',
+    farmer_read BOOLEAN NOT NULL DEFAULT FALSE,
+    owner_read BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_req_crop FOREIGN KEY (crop_id) REFERENCES crops(id) ON DELETE CASCADE,
+    CONSTRAINT fk_req_owner FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_req_farmer FOREIGN KEY (farmer_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    crop_id BIGINT,
+    purchase_request_id BIGINT,
+    sender_id BIGINT NOT NULL,
+    receiver_id BIGINT NOT NULL,
+    content VARCHAR(1000) NOT NULL,
+    is_read BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_msg_crop FOREIGN KEY (crop_id) REFERENCES crops(id) ON DELETE SET NULL,
+    CONSTRAINT fk_msg_req FOREIGN KEY (purchase_request_id) REFERENCES purchase_requests(id) ON DELETE SET NULL,
+    CONSTRAINT fk_msg_sender FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_msg_receiver FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS contact_inquiries (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    email VARCHAR(160) NOT NULL,
+    phone VARCHAR(20),
+    role VARCHAR(40),
+    subject VARCHAR(160),
+    message VARCHAR(1000) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

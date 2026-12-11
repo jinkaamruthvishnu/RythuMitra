@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f5e9"/>
+      <stop offset="100%" stop-color="#fff9c4"/>
+    </linearGradient>
+    <radialGradient id="mango" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffee58"/>
+      <stop offset="60%" stop-color="#ffb300"/>
+      <stop offset="100%" stop-color="#ef6c00"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <ellipse cx="300" cy="315" rx="210" ry="42" fill="#8d6e63" opacity="0.35"/>
+  <!-- Mango leaves -->
+  <path d="M240 135 Q180 95 145 135 Q195 165 240 135Z" fill="#2e7d32"/>
+  <path d="M350 130 Q415 95 450 140 Q395 165 350 130Z" fill="#388e3c"/>
+  <!-- Mangoes -->
+  <path d="M235 150 C175 155 155 235 200 285 C235 320 295 295 305 240 C315 185 280 145 235 150Z" fill="url(#mango)"/>
+  <path d="M355 145 C305 150 285 225 320 275 C355 315 415 295 430 240 C445 185 405 140 355 145Z" fill="url(#mango)"/>
+  <path d="M295 185 C245 190 230 265 270 310 C305 345 365 325 375 270 C385 215 345 180 295 185Z" fill="url(#mango)"/>
+  <ellipse cx="215" cy="195" rx="14" ry="26" transform="rotate(-18 215 195)" fill="#fff" opacity="0.28"/>
+  <ellipse cx="340" cy="190" rx="14" ry="26" transform="rotate(-15 340 190)" fill="#fff" opacity="0.28"/>
+</svg>

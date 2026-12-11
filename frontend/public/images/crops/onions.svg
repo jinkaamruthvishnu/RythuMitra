@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3e5f5"/>
+      <stop offset="100%" stop-color="#e8f5e9"/>
+    </linearGradient>
+    <radialGradient id="onion" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#e91e63"/>
+      <stop offset="60%" stop-color="#ad1457"/>
+      <stop offset="100%" stop-color="#6a1b9a"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <ellipse cx="300" cy="318" rx="220" ry="38" fill="#8d6e63" opacity="0.25"/>
+  <!-- Onions -->
+  <g>
+    <path d="M190 155 Q205 190 235 225 A65 65 0 1 1 145 225 Q175 190 190 155Z" fill="url(#onion)"/>
+    <path d="M405 160 Q420 195 450 225 A62 62 0 1 1 360 225 Q390 195 405 160Z" fill="url(#onion)"/>
+    <path d="M298 135 Q315 178 355 222 A76 76 0 1 1 240 222 Q280 178 298 135Z" fill="url(#onion)"/>
+    <ellipse cx="275" cy="240" rx="16" ry="34" transform="rotate(-15 275 240)" fill="#fff" opacity="0.2"/>
+    <ellipse cx="170" cy="245" rx="12" ry="26" transform="rotate(-15 170 245)" fill="#fff" opacity="0.2"/>
+  </g>
+</svg>
